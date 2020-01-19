@@ -42,6 +42,27 @@ Variable|Purpose
 :--|:--
 `:id`|ShabadID
 
+### Random Shabad
+
+**URL**: `https://api.gurbaninow.com/v2/shabad/random`
+
+Redirects to a Random Shabad
+
+## Banis
+
+**URL**: `https://api.gurbaninow.com/v2/banis`
+
+Returns a JSON list of banis, with the `id` and name for each bani.
+
+### Retrieve Bani
+
+**URL**: `https://api.gurbaninow.com/v2/banis/:id`  
+**Example**: `https://api.gurbaninow.com/v2/banis/1`
+
+Variable|Purpose
+:--|:--
+`:id`|Bani ID
+
 ## Line
 
 **URL**: `https://api.gurbaninow.com/v2/line/:id`  
@@ -62,13 +83,15 @@ Variable|Purpose
 `:page`   | Page Number from Source.
 `:source`| Sets which Source you want Page from.<br> **DEFAULT is `1`** (Sri Guru Granth Sahib Ji)<br> Use Source ID from the [Sources metadata endpoint](#sources).
 
-## Hukamnama from Darbar Sahib, Amritsar
+## Hukamnama from Sri Darbar Sahib
+
+### Today
 
 **URL**: `https://api.gurbaninow.com/v2/hukamnama/today`
 
 Returns Hukamnama from Sri Darbar Sahib. It fetches from SikhNet.com.
 
-## Hukamnama Archives from Darbar Sahib, Amritsar
+### Archives
 
 **URL**: `https://api.gurbaninow.com/v2/hukamnama/:year/:month/:day`
 
