@@ -72,6 +72,3 @@ Variable|Use
 :--|:--
 `:type`|`unicode` - GurbaniAkhar to Unicode<br> `akhar` - Unicode to GurbaniAkhar
 `:text`|Text to be Converted. **URL Encoding is Recommended**
-
-
-# Licence
