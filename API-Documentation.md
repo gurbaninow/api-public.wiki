@@ -1,74 +1,88 @@
 This is Documentation for the current production API, located at [api.gurbaninow.com/v2](https://api.gurbaninow.com/v2).
 
+## Metadata
+
+The API provides endpoints to get a list of sources and writers.
+
+### Sources
+
+**URL**: `https://api.gurbaninow.com/v2/meta/sources`
+
+Returns a JSON list of sources, with the `id` and subsections for each source.
+
+### Writers
+
+**URL**: `https://api.gurbaninow.com/v2/meta/writers`
+
+Returns a JSON list of writers, with the `id` and name for each writer.
+
 ## Search
 
 **URL**: `https://api.gurbaninow.com/v2/search/:query`  
-**Example**: `https://api.gurbaninow.com/v2/search/DDrgj/?source=G&searchtype=1`
+**Example**: `https://api.gurbaninow.com/v2/search/DDrgj/?source=1&searchtype=1`
 
 
-Variable|Use
+Variable|Purpose
 :--|:--
 `:query`    |The Actual Query, whatever is typed into the Search Box.<br> **INFO:** GurbaniAkhar Keyset and Unicode can be used for searching on `searchtype`: `0` and `1`. `searchtype`: `2` only supports GurbaniAkhar. **URL Encoding is Recommended**
-`source`    | Sets which Source you want Shabads from:<br> **Default is All Sources**<br> `G` - Guru Granth Sahib Ji<br> `D` - Sri Dasam Granth<br> `B` - Bhai Gurdas Ji Vaaran<br> `N` - Bhai Nand Lal Ji Guzals<br> `A` - Amrit Keertan<br> `U` - Uggardanti
-`searchtype`| Search Type<br> `0` - First Letter Start (Gurmukhi/Unicode) **(DEFAULT)**<br> `1` - First Letter Anywhere (Gurmukhi/Unicode)<br> `2` - Full Word/Line (Gurmukhi)<br> `3` - Full Word/Line (English)<br> `4` - Search All Words (Gurmukhi)<br> `5` - Search All Words (English)<br> `6` - Search Any Words (Gurmukhi)<br> `7` - Search Any Words (English)
-`writer`    | Set Writer **(Default is All Writers)** - [WriterID List](https://github.com/GurbaniNow/gurbaninow-api/blob/master/WriterID.md)
-`raag`      | Set Raag **(Default is All Raags)** - [RaagID List](https://github.com/GurbaniNow/gurbaninow-api/blob/master/RaagID.md)
+`source`    | Sets which Source you want Shabads from.<br> **Default is All Sources**, Use Source ID from the [Sources metadata endpoint](#sources).
+`searchtype`| Search Type<br> `0` - First Letter Start (Gurmukhi) **(DEFAULT)**<br> `1` - First Letter Anywhere (Gurmukhi)<br> `2` - Full Word/Line (Gurmukhi)<br><!-- `3` - Full Word/Line (English)<br>--> `4` - Search All Words (Gurmukhi)<br><!-- `5` - Search All Words (English)<br>--> `6` - Search Any Words (Gurmukhi)<br><!-- `7` - Search Any Words (English)-->
+`writer`    | Set Writer<br> **Default is All Writers**, Use Writer ID from the [Writer metadata endpoint](#writers).
+`raag`      | Set Subsection<br> **Default is All Raags**, Use Source ID from the [Sources metadata endpoint](#sources).
 `ang`       | Ang/PageNo<br>Leave Empty if Not Used<br> `1,2,3,4,....` - Specify Ang/PageNo
 `results`| Set Count of Results **(DEFAULT 20, MAX 100)** <br /> In case skip is set, this will return results from the `skip` to `skip+results` results.
 `skip`| Skip Records **(DEFAULT 0)** <br /> For example, if you want 20 to 30 results, set skip=20 and results=10
 
-## Get Shabad
+## Shabad
 
 **URL**: `https://api.gurbaninow.com/v2/shabad/:id`  
-**Example**: `https://api.gurbaninow.com/v2/shabad/3589`
+**Example**: `https://api.gurbaninow.com/v2/shabad/02L`
 
-Variable|Use
+Variable|Purpose
 :--|:--
 `:id`|ShabadID
 
-## Get Line
+## Line
 
 **URL**: `https://api.gurbaninow.com/v2/line/:id`  
-**Example**: `https://api.gurbaninow.com/v2/line/1`
+**Example**: `https://api.gurbaninow.com/v2/line/YLSG`
 
-Variable|Use
+Variable|Purpose
 :--|:--
 `:id`|Line ID  
 
-## Get Ang
+## Page
 
-**URL**: `https://api.gurbaninow.com/v2/ang/:page` 
+**URL**: `https://api.gurbaninow.com/v2/ang/:page`  
 
-**URL2**: `https://api.gurbaninow.com/v2/ang/:page/:source`  
+**Examples**: `https://api.gurbaninow.com/v2/ang/917`, `https://api.gurbaninow.com/v2/ang/1?source=2`   
 
-**Examples**: `https://api.gurbaninow.com/v2/ang/917`, `https://api.gurbaninow.com/v2/ang/1/D`   
-
-Variable|Use 
+Variable|Purpose
 :--|:--
-`:ang`   | Set Ang/Paana Number (**REQUIRED**)
-`:source`| Sets which Source you want Shabads from: (**OPTIONAL**) <br> `G` - Guru Granth Sahib Ji **(DEFAULT)**<br> `D` - Sri Dasam Granth<br> `B` - Bhai Gurdas Ji Vaaran<br> `N` - Bhai Nand Lal Ji Guzals<br> `A` - Amrit Keertan<br> `U` - Uggardanti
+`:page`   | Page Number from Source.
+`:source`| Sets which Source you want Page from.<br> **DEFAULT is `1`** (Sri Guru Granth Sahib Ji)<br> Use Source ID from the [Sources metadata endpoint](#sources).
 
-## Get Today's Hukamnama from Darbar Sahib, Amritsar
+## Hukamnama from Darbar Sahib, Amritsar
 
 **URL**: `https://api.gurbaninow.com/v2/hukamnama/today`
 
-##### NOTE: Hukamnama API Updates Daily at 9:00 PM Eastern Time
+Returns Hukamnama from Sri Darbar Sahib. It fetches from SikhNet.com.
 
-###### Sometimes the Hukamnama Source does not have the Hukamnama for the Day at 9:00 PM, the API will re-update around 12:00 AM to make sure the Hukamnama for the Day has been updated.
-
-## Get Hukamnama Archives from Darbar Sahib, Amritsar
+## Hukamnama Archives from Darbar Sahib, Amritsar
 
 **URL**: `https://api.gurbaninow.com/v2/hukamnama/:year/:month/:day`
 
 **Example**: `https://api.gurbaninow.com/v2/hukamnama/2017/1/1`
 
-##### NOTE: Hukamnama Archives only go back up to Year 2002.
+#### NOTE: Hukamnama Archives only go back up to Year 2002.
 
 ## GurbaniAkhar/Unicode Converter
 
 **URL**: `https://api.gurbaninow.com/v2/convert/:type/:text`
 
-Variable|Use
+#### NOTE: Deprecated Endpoint, use the [gurmukhi-utils](https://www.npmjs.com/package/gurmukhi-utils) npm module instead. 
+
+Variable|Purpose
 :--|:--
 `:type`|`unicode` - GurbaniAkhar to Unicode<br> `akhar` - Unicode to GurbaniAkhar
 `:text`|Text to be Converted. **URL Encoding is Recommended**
