@@ -1,5 +1,21 @@
 This is Documentation for the current production API, located at [api.gurbaninow.com/v2](https://api.gurbaninow.com/v2).
 
+1. [Metadata](#metadata)
+	* [Sources](#sources)
+	* [Writers](#writers)
+2. [Search](#search)
+3. [Shabad](#shabad)
+	* [Random Shabad](#random-shabad)
+4. [Banis](#banis)
+	* [Retrieve Bani](#retrieve-bani)
+5. [Hukamnama from Sri Darbar Sahib](#hukamnama-from-sri-darbar-sahib)
+	* [Today](#today)
+	* [Archives](#archives)
+6. [Page](#page)
+7. [Line](#line)
+8. [GurbaniAkhar/Unicode Converter](#gurbaniakharunicode-converter)
+
+
 ## Metadata
 
 The API provides endpoints to get a list of sources and writers.
@@ -63,26 +79,6 @@ Variable|Purpose
 :--|:--
 `:id`|Bani ID
 
-## Line
-
-**URL**: `https://api.gurbaninow.com/v2/line/:id`  
-**Example**: `https://api.gurbaninow.com/v2/line/YLSG`
-
-Variable|Purpose
-:--|:--
-`:id`|Line ID  
-
-## Page
-
-**URL**: `https://api.gurbaninow.com/v2/ang/:page`  
-
-**Examples**: `https://api.gurbaninow.com/v2/ang/917`, `https://api.gurbaninow.com/v2/ang/1?source=2`   
-
-Variable|Purpose
-:--|:--
-`:page`   | Page Number from Source.
-`:source`| Sets which Source you want Page from.<br> **DEFAULT is `1`** (Sri Guru Granth Sahib Ji)<br> Use Source ID from the [Sources metadata endpoint](#sources).
-
 ## Hukamnama from Sri Darbar Sahib
 
 ### Today
@@ -98,6 +94,26 @@ Returns Hukamnama from Sri Darbar Sahib. It fetches from SikhNet.com.
 **Example**: `https://api.gurbaninow.com/v2/hukamnama/2017/1/1`
 
 #### NOTE: Hukamnama Archives only go back up to Year 2002.
+
+## Page
+
+**URL**: `https://api.gurbaninow.com/v2/ang/:page`  
+
+**Examples**: `https://api.gurbaninow.com/v2/ang/917`, `https://api.gurbaninow.com/v2/ang/1?source=2`   
+
+Variable|Purpose
+:--|:--
+`:page`   | Page Number from Source.
+`:source`| Sets which Source you want Page from.<br> **DEFAULT is `1`** (Sri Guru Granth Sahib Ji)<br> Use Source ID from the [Sources metadata endpoint](#sources).
+
+## Line
+
+**URL**: `https://api.gurbaninow.com/v2/line/:id`  
+**Example**: `https://api.gurbaninow.com/v2/line/YLSG`
+
+Variable|Purpose
+:--|:--
+`:id`|Line ID
 
 ## GurbaniAkhar/Unicode Converter
 
